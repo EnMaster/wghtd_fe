@@ -1,0 +1,7 @@
+services:
+  wghtd_fe:
+    build: .
+    ports:
+      - "${PORT:-8070}:80"
+    environment:
+      - VITE_API_URL=https://example.com/api

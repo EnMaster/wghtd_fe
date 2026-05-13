@@ -1,7 +1,14 @@
 import axios from 'axios';
 
+let apiUrl = window.__ENV_API_URL__;
+const placeholder = '__API' + '_URL__';
+// Se non è stato sostituito (es. dev locale), usiamo l'env di Vite
+if (!apiUrl || apiUrl === placeholder) {
+  apiUrl = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
+}
+
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000/api',
+  baseURL: apiUrl,
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json',
